@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Adanalı mısın yoksa Adana mısın?</title>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="googlebot" content="noindex,nofollow">
+<meta name="theme-color" content="#e8451e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌶️%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff4e3; --bg2:#ffe3c2; --ink:#2a1210; --mute:#7a5a50;
+  --red:#e8451e; --red2:#c42a10; --purple:#5b1f4d; --card:#fffaf2; --line:#f0cfa8; --ok:#1f8a4c;
+  --r:20px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#1c0d10;--bg2:#2b1217;--ink:#ffeedd;--mute:#c9a393;--card:#2a1519;--line:#4a2a2c;--red:#ff6a3d;--red2:#ff8a60;--purple:#d98ac4}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);
+  background:
+    radial-gradient(1200px 600px at 100% -10%,color-mix(in srgb,var(--red) 22%,transparent),transparent 60%),
+    radial-gradient(900px 500px at -10% 110%,color-mix(in srgb,var(--purple) 18%,transparent),transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+#app{max-width:560px;margin:0 auto;min-height:100dvh;padding:20px 18px 28px;display:flex;flex-direction:column}
+.kicker{font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--red);text-transform:uppercase}
+h1,h2{font-family:'Bricolage Grotesque',sans-serif;margin:0;line-height:1.02;letter-spacing:-.02em}
+h1{font-size:clamp(40px,11vw,60px);font-weight:800;text-transform:lowercase}
+h1 em{font-style:normal;color:var(--red)}
+h2{font-size:clamp(28px,8vw,38px);font-weight:800}
+p{margin:0}
+.lead{font-size:18px;color:var(--mute);margin-top:14px;line-height:1.4}
+.grow{flex:1}
+.stage{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;animation:in .4s ease both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.btn{
+  appearance:none;border:0;cursor:pointer;font:700 17px 'DM Sans',sans-serif;
+  padding:16px 22px;border-radius:999px;background:var(--red);color:#fff;
+  box-shadow:0 8px 0 var(--red2);transition:transform .08s,box-shadow .08s;
+}
+.btn:active{transform:translateY(5px);box-shadow:0 3px 0 var(--red2)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.ghost:active{transform:scale(.98)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.row{display:flex;gap:12px}
+.row .btn{flex:1}
+.disclaimer{font-size:11.5px;color:var(--mute);text-align:center;margin-top:22px;line-height:1.5}
+/* gate */
+.gate input{
+  width:100%;font:800 34px 'Bricolage Grotesque',sans-serif;text-align:center;padding:14px;border-radius:var(--r);
+  border:2px solid var(--line);background:var(--card);color:var(--ink);outline:none
+}
+.gate input:focus{border-color:var(--red)}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.msg{min-height:22px;font-size:14px;color:var(--red);font-weight:700;text-align:center}
+/* quiz */
+.top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.bar{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),#ffb020);border-radius:9px;transition:width .4s}
+.step{font-size:12px;font-weight:700;color:var(--mute)}
+.cathead{margin:14px 0 4px}
+.cathead .emo{font-size:38px}
+.items{display:flex;flex-direction:column;gap:10px;margin:14px 0 18px}
+.item{
+  display:flex;gap:14px;align-items:center;text-align:left;width:100%;cursor:pointer;
+  background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:14px 16px;
+  font:500 16.5px/1.3 'DM Sans',sans-serif;color:var(--ink);transition:transform .12s,border-color .15s,background .15s
+}
+.item:active{transform:scale(.985)}
+.item .box{flex:none;width:28px;height:28px;border-radius:9px;border:2px solid var(--line);display:grid;place-items:center;font-size:16px;color:transparent;transition:.15s}
+.item.on{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--card))}
+.item.on .box{background:var(--red);border-color:var(--red);color:#fff;transform:rotate(-8deg) scale(1.08)}
+.counter{font-size:13px;color:var(--mute);text-align:center;margin-bottom:10px}
+/* result */
+.score{display:flex;align-items:baseline;gap:4px}
+.score b{font:800 clamp(80px,26vw,120px)/0.9 'Bricolage Grotesque',sans-serif;color:var(--red)}
+.score span{font:800 36px 'Bricolage Grotesque',sans-serif;color:var(--red)}
+.tier{font:800 clamp(26px,7vw,34px)/1.05 'Bricolage Grotesque',sans-serif}
+.thermo{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.thermo .tube{flex:1;height:14px;border-radius:9px;background:var(--line);overflow:hidden}
+.thermo .tube i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb020,var(--red),var(--purple));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.thermo strong{font:800 22px 'Bricolage Grotesque',sans-serif;min-width:64px;text-align:right}
+.cats{display:flex;flex-direction:column;gap:10px}
+.cat{display:grid;grid-template-columns:28px 1fr 44px;gap:10px;align-items:center;font-size:14.5px}
+.cat .b{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px}
+.cat .b i{display:block;height:100%;width:0;background:var(--purple);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.cat small{color:var(--mute);font-weight:700;text-align:right}
+.qwrap{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:14px 0}
+.q{font-size:clamp(26px,7.4vw,34px);line-height:1.1}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;cursor:pointer;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:14px;font:500 16.5px/1.3 'DM Sans',sans-serif;color:var(--ink);transition:transform .12s,border-color .15s,background .15s,opacity .2s}
+.opt:active:not([disabled]){transform:scale(.985)}
+.opt .let{flex:none;width:30px;height:30px;border-radius:10px;border:2px solid var(--line);display:grid;place-items:center;font:800 14px 'Bricolage Grotesque',sans-serif;color:var(--mute)}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opt.good .let{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
+.opt.bad .let{background:var(--red);border-color:var(--red);color:#fff}
+.opt.dim{opacity:.55}
+.opt[disabled]{cursor:default}
+.fb{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:var(--r);font-size:14.5px;line-height:1.4;animation:in .3s ease both}
+.fb b{font-size:15px}
+.fb.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ink)}
+.fb.no{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--ink)}
+.dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.dot{width:14px;height:14px;border-radius:50%}
+.dot.g{background:var(--ok)}
+.dot.r{background:var(--line)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,40px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.confetti{position:fixed;top:-12px;font-size:22px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.8}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Adana teması */
+body::before{content:"";position:fixed;right:-110px;top:-110px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,#ffd45a 0,#ffb020 40%,color-mix(in srgb,var(--red) 70%,transparent) 62%,transparent 70%);opacity:.4;pointer-events:none;z-index:0}
+#app{position:relative;z-index:1}
+.plate{display:inline-flex;align-items:stretch;border:2.5px solid #1a1a1a;border-radius:9px;background:#fff;overflow:hidden;box-shadow:0 4px 0 rgba(0,0,0,.15);align-self:flex-start}
+.plate i{background:#1f4fb4;color:#fff;font:700 9px 'DM Sans',sans-serif;font-style:normal;width:20px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px}
+.plate b{font:800 30px/1 'Bricolage Grotesque',sans-serif;color:#1a1a1a;padding:6px 14px;letter-spacing:.06em}
+.sky{width:calc(100% + 36px);margin:10px -18px 0;color:var(--purple);opacity:.9;display:block;flex:none}
+.sky .arch{fill:var(--purple);opacity:.75}
+.sky .sun{fill:#ffb020}
+.sky .wave{fill:none;stroke:var(--red);stroke-width:2;opacity:.45}
+.bar{height:14px;background:linear-gradient(var(--mute),var(--mute)) center/100% 2px no-repeat;overflow:visible;border-radius:0;position:relative}
+.bar i{height:14px;border-radius:7px;background:repeating-linear-gradient(90deg,#7a2410 0 13px,#c93f1c 13px 19px,#e8451e 19px 21px,transparent 21px 23px);position:relative}
+.bar i::after{content:"";position:absolute;right:-4px;top:1px;width:10px;height:12px;border-radius:50%;background:#7a2410}
+.degnote{font-size:12px;color:var(--mute);text-align:center;margin-top:-6px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+"use strict";
+/* Her sorunun ilk şıkkı doğru cevaptır; ekranda karıştırılır. */
+var Q=[
+ {q:"Hafta sonu sabah kahvaltıya nereye gidersin?",o:["Ciğerciye, yanına acılı şalgam","Sabah sabah kebapçıya","Çorbacıya, mahluta ya da yüksük çorbası","Bici bici tezgâhına"],f:"Burada sabah ciğer yenir, şalgam da yanından ayrılmaz."},
+ {q:"Kebapçıda \"acı olsun mu?\" diye sordular.",o:["Sorulur mu ağbi, olsun","Azıcık olsun","Ayrı getirin, ben ayarlarım","Acısız yapın"],f:"Bizde bu soru biraz hakaret sayılır."},
+ {q:"Kebabın yanına ne içersin?",o:["Buz gibi acılı şalgam","Şıra","Meyan kökü şerbeti","Ayran"],f:"Hepsi bu şehirde içilir ama kebabın yanına şalgam gider."},
+ {q:"Lahmacunu nasıl yersin?",o:["Acı, limon, biraz maydanoz; rulo yapıp elle","Çatal bıçakla","Üstüne ketçap sıkarak","Ayranla ıslatarak"],f:"Rulo yapılır, çatalla olmaz."},
+ {q:"Yaz akşamı tatlı canın çekti.",o:["Seyhan kıyısında buzlu bici bici","Karsambaç, yani kar ve pekmez","Taş kadayıf","Şıra içip geçerim"],f:"Bici bici yaz akşamlarının tatlısı, Seyhan kıyısında ve baraj gölünde satılır."},
+ {q:"Temmuz, öğlen, 42 derece. Direksiyon tutulmuyor.",o:["Güneşlik zaten takılı, direksiyona bez sarmışım","Eldiven takarım","Taksiyle giderim","Akşama kadar park yerinde beklerim"],f:"Adanalının arabası hep güneşlikle park eder."},
+ {q:"Yaz gecesi elektrik kesildi.",o:["Terasa ya da balkona çıkıp yatak sererim","Eve oturup beklerim","Arabaya binip klima çalıştırırım","Bir arkadaşa giderim"],f:"Her Adanalı en az bir yaz teras gecesi geçirmiştir."},
+ {q:"Kasım ayı, akşam üstü. Ne giyersin?",o:["Kısa kollu, yanına ince bir hırka","Mont ve atkı","Yağmurluk","Kalın kaban"],f:"Kasım'da bile hava kısa kolluya izin verir."},
+ {q:"Adana'da yaz kaç ay sürer?",o:["Mayıs'tan Ekim'e, kabaca 6 ay","3 ay","Haziran'dan Ağustos'a","Yıl boyu, kış sadece bir ihtimal"],f:"Mayıs'ta başlar, Ekim'de bile bitmez."},
+ {q:"Seyhan Nehri'nin öbür yakasındaki Yüreğir otogarına metroyla gideceksin. Hastane'den binersen son durak hangisi?",o:["Akıncılar","Vilayet","Hürriyet","Yeşilyurt"],f:"Adana metrosu tek hat, 13 durak. Hastane'den Akıncılar'a gider ve nehri geçer."},
+ {q:"Saat gece 00:30. Sokakta ne görürsün?",o:["Açık kebapçılar, parklarda oturan aileler","Bomboş sokaklar","Kapanmış çarşı","Sadece nöbetçi eczane"],f:"Gündüz sıcağın bedelini gece çıkarırlar."},
+ {q:"Yolda tanımadığın biri sana \"ağbi\" dedi.",o:["Normal, ben de ona ağbi derim","Yadırgarım","Beni tanıyor sanıp dönüp bakarım","Biraz bozulurum"],f:"Adana'da ağbi yabancı değil, selamın bir türü."},
+ {q:"Başka şehirde \"Adana kebap\" yedin. İlk tepkin?",o:["Bizim orada daha güzel","Sessizce yerim","Hemen Adana'daki kebapçıya mesaj atarım","Şişi kendim çevirmek isterim"],f:"Her Adanalı bir noktada bunu demiştir."},
+ {q:"\"Nerelisin?\" dediler, \"Adana\" dedin. Karşındakinin ilk cümlesi?",o:["\"Çok sıcak orası\"","\"Kebap yersin orada\"","\"Acı sever misin?\"","\"Hiç gitmedim\""],f:"Adana deyince ilk akla gelen hep sıcak."},
+ {q:"Dışarıdan bir arkadaşın geldi. İlk nereye götürürsün?",o:["Taşköprü ve Seyhan kıyısı, sonra kebaba","Merkez Park","Çukurova Üniversitesi","Baraj gölüne"],f:"Önce Taşköprü, sonra kebap. Sıra hiç değişmez."},
+ {q:"Hafta sonu denize gitmek istiyorsun. Nereye?",o:["Karataş ya da Mersin","Seyhan kıyısı","Baraj gölü","Merkez Park"],f:"Adana'ya en yakın deniz Karataş. Mersin de yol üstü."},
+ {q:"Park ederken yanındaki \"anarya anarya, dur!\" diye bağırdı. Ne istiyor?",o:["Geri geri gelmeni","Sağa yanaşmanı","Hızlanmanı","Kapıyı açmanı"],f:"Anarya geri demek. Park yerinde her Adanalı duymuştur."},
+ {q:"Annen \"hadi dinel bakalım\" dedi. Ne yaparsın?",o:["Ayağa kalkarım","Otururum","Yatağa girerim","Yemeğe otururum"],f:"Dinelmek ayağa kalkmak demek."},
+ {q:"Annen \"şu helkeyi getir\" dedi.",o:["Kovayı getiririm","Camı getiririm","Ekmeği getiririm","Havluyu getiririm"],f:"Helke kova demek."},
+ {q:"Simidin üstündeki küncü nedir?",o:["Susam","Çörekotu","Haşhaş","Kimyon"],f:"Küncü susam demek."},
+ {q:"Yaz gecesinde cibindirik ne işe yarar?",o:["Sivrisinekten korur","Güneşten korur","Soğuktan korur","Yağmurdan korur"],f:"Cibindirik, yatağın üstüne kurulan cibinlik demek."},
+ {q:"Yan komşu teyze \"kele, nasılsın?\" dedi.",o:["Bana seslenip hâl hatır soruyor","Bana kızıyor","Başkasına söylüyor, bana değil","Benden yardım istiyor"],f:"Kele, kadınlara samimi seslenme sözü."},
+ {q:"Kavgada biri \"zumzuk yersin\" dedi.",o:["Yumruk yersin","Tokat yersin","Tekme yersin","Azar yersin"],f:"Zumzuk yumruk demek."},
+ {q:"Cıncıkçıdan ne alırsın?",o:["Bardak, cam eşya","Ekmek","Kuşbaşı et","Terlik"],f:"Cıncık cam demek, cıncıkçı da cam eşyacı."},
+ {q:"Adana'nın kaç ilçesi var?",o:["15","11","13","17"],f:"15 ilçe. Merkezdeki dördü Seyhan, Yüreğir, Çukurova ve Sarıçam."}
+];
+var TIERS=[
+ [0,"Turist","Fotoğraf çekmeye gelmişsin. Kebabı sor sor ye, acıya dikkat."],
+ [30,"Yeni Taşınan","Şehri öğreniyorsun ama şalgamı hâlâ acısız istiyorsun."],
+ [50,"Komşu","Kebabı biliyorsun, sıcağa dayanıyorsun. Biraz daha acı yemelisin."],
+ [70,"Adanalı","Acıya, sıcağa, kebaba alışmışsın. Burası artık senin."],
+ [85,"Kökten Adanalı","Neredeyse hepsini bildin. Sana yol sormak yanlış olmaz."],
+ [97,"Adana'nın Kendisi","Sen Adana'sın. Şehir seni bu testten çıkarmaz."]
+];
+var KEY="adana_q1", GATE="adana_gate_ok";
+var total=Q.length;
+var app=document.getElementById("app");
+var st={screen:"gate",step:0,ans:{},order:[]};
+function load(){
+  try{var s=JSON.parse(localStorage.getItem(KEY)||"{}");if(s.ans)st.ans=s.ans}catch(e){}
+  try{if(sessionStorage.getItem(GATE)==="1"||localStorage.getItem(GATE)==="1")st.screen="intro"}catch(e){}
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({ans:st.ans}))}catch(e){}}
+function answered(i){return st.ans[i]!==undefined}
+function answeredCount(){return Object.keys(st.ans).length}
+function score(){var n=0;for(var i=0;i<total;i++)if(st.ans[i]===0)n++;return n}
+function pct(){return Math.round(score()/total*100)}
+function tierFor(p){var t=TIERS[0];TIERS.forEach(function(x){if(p>=x[0])t=x});return t}
+function esc(s){return String(s).replace(/[&<>"]/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]})}
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("show")},1800)}
+function buzz(n){try{navigator.vibrate&&navigator.vibrate(n||8)}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function setOrder(){st.order=shuffle([0,1,2,3])}
+var FOOT='<p class="disclaimer">Bu site tamamen eğlence amaçlı hazırlanmış bağımsız bir projedir. Adı geçen kişi, marka, işletme ve kurumlarla herhangi bir resmî bağlantısı bulunmamaktadır.</p>';
+var RO=["Helal.","Bildin.","Eyvallah.","Tamam bu iş sende.","Süper."];
+var RN=["Olmadı.","Yok ağbi.","Yaklaştın ama yeşil olan doğru.","Hı hı. Yeşile bak.","Bu sefer değil."];
+var SKY='<svg class="sky" viewBox="0 0 400 92" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'+
+ '<g class="arch"><rect x="0" y="58" width="190" height="18"/></g>'+
+ '<g fill="var(--bg)">'+[18,52,86,120,154].map(function(x){return '<path d="M'+x+' 76 v-8 a13 13 0 0 1 26 0 v8z"/>'}).join("")+'</g>'+
+ '<g class="arch"><path d="M232 76 v-22 a38 38 0 0 1 76 0 v22z"/><rect x="226" y="28" width="5" height="48"/><rect x="309" y="28" width="5" height="48"/><rect x="216" y="38" width="4" height="38"/><rect x="320" y="38" width="4" height="38"/>'+
+ '<path d="M226 28 l2.5 -12 l2.5 12z M309 28 l2.5 -12 l2.5 12z M216 38 l2 -10 l2 10z M320 38 l2 -10 l2 10z"/><rect x="266" y="26" width="3" height="10"/></g>'+
+ '<path class="wave" d="M0 84 q12 -6 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0"/>'+
+ '</svg>';
+var PLATE='<div class="plate"><i>TR</i><b>01</b></div>';
+var LET=["A","B","C","D"];
+
+function view(){
+  if(st.screen==="gate")return gate();
+  if(st.screen==="intro")return intro();
+  if(st.screen==="quiz")return quiz();
+  return result();
+}
+function render(){app.innerHTML=view();bind();window.scrollTo(0,0)}
+
+function gate(){
+  return '<div class="stage gate">'+PLATE+'<div class="kicker">Mahalle kapısı</div>'+
+  '<h2>Önce bir şey soralım.</h2><p class="lead">Adana\'nın plaka kodu kaç?</p>'+
+  '<input id="g" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="00" aria-label="Plaka kodu">'+
+  '<div class="msg" id="gm"></div><button class="btn" id="go">Gir</button></div>'+SKY+FOOT;
+}
+function intro(){
+  var n=answeredCount(),started=n>0&&n<total;
+  return '<div class="stage">'+PLATE+'<div class="kicker">ADANALI CLUB ♡</div>'+
+  '<h1>ne kadar <em>adanalı</em>sın?</h1>'+
+  '<p class="lead">'+total+' soru var, 4\'er şık. Hepsi Adana\'dan ama doğrusu bir tane.</p>'+
+  '<button class="btn" id="start">'+(started?"Kaldığın yerden devam":"Başla")+'</button>'+
+  (n>0?'<button class="btn ghost" id="reset">Baştan başla</button>':'')+
+  '</div>'+SKY+FOOT;
+}
+function quiz(){
+  var i=st.step,d=Q[i],done=answered(i),last=i===total-1;
+  var chosen=st.ans[i];
+  var opts=st.order.map(function(oi,pos){
+    var cls="opt";
+    if(done){if(oi===0)cls+=" good";else if(oi===chosen)cls+=" bad";else cls+=" dim"}
+    return '<button class="'+cls+'" data-o="'+oi+'"'+(done?' disabled':'')+'><span class="let">'+LET[pos]+'</span><span>'+esc(d.o[oi])+'</span></button>';
+  }).join("");
+  var fb=done?'<div class="fb '+(chosen===0?'ok':'no')+'"><b>'+(chosen===0?RO[i%RO.length]:RN[i%RN.length])+'</b><span>'+esc(d.f)+'</span></div>':'';
+  return '<div class="top"><div class="bar"><i style="width:'+Math.round(i/total*100)+'%"></i></div><div class="step">'+(i+1)+' / '+total+'</div></div>'+
+  '<div class="qwrap"><h2 class="q">'+esc(d.q)+'</h2><div class="opts">'+opts+'</div>'+fb+'</div>'+
+  '<div class="row"><button class="btn ghost" id="back">← Geri</button><button class="btn" id="next"'+(done?'':' disabled')+'>'+(last?"Sonucu gör":"Devam et →")+'</button></div>'+FOOT;
+}
+function result(){
+  var n=score(),p=pct(),t=tierFor(p),deg=Math.round(20+p*0.26);
+  var dots=Q.map(function(_,i){return '<i class="dot '+(st.ans[i]===0?'g':'r')+'"></i>'}).join("");
+  return '<div class="stage"><div class="kicker">Sonucun</div>'+
+  '<div class="score"><b id="num">0</b><span>%</span></div>'+
+  '<div class="tier">'+esc(t[1])+'</div><p class="lead" style="margin-top:0">'+esc(t[2])+'</p>'+
+  '<div class="thermo"><span style="font-size:26px">🌡️</span><div class="tube"><i data-w="'+p+'"></i></div><strong>'+deg+'°C</strong></div>'+
+  '<div><div class="counter">'+total+' sorunun '+n+' tanesini bildin</div><div class="dots">'+dots+'</div></div>'+
+  '<div class="row"><button class="btn" id="share">Paylaş</button><button class="btn ghost" id="img">Kartı indir</button></div>'+
+  '<div class="row"><button class="btn ghost" id="again">Yeniden çöz</button></div>'+
+  '</div>'+FOOT;
+}
+function animateResult(){
+  var p=pct(),num=document.getElementById("num");
+  if(!num)return;
+  var t0=null,d=1200;
+  function f(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/d);num.textContent=Math.round(p*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)}
+  requestAnimationFrame(f);
+  setTimeout(function(){document.querySelectorAll("[data-w]").forEach(function(el){el.style.width=el.getAttribute("data-w")+"%"})},60);
+  if(p>=70)confetti(p>=97?44:24);
+}
+function confetti(n){
+  var em=["🌶️","🍊","☀️","✨","🥒"];
+  for(var i=0;i<n;i++){(function(i){setTimeout(function(){
+    var s=document.createElement("span");s.className="confetti";s.textContent=em[i%em.length];
+    s.style.left=Math.random()*100+"vw";s.style.animationDuration=(2.5+Math.random()*2.5)+"s";
+    document.body.appendChild(s);setTimeout(function(){s.remove()},5500)},i*60)})(i)}
+}
+function shareText(){var p=pct(),t=tierFor(p);return "Adana seviyem %"+p+": "+t[1]+" 🌶️ Sen ne kadar Adanalısın?"}
+function drawCard(){
+  var p=pct(),t=tierFor(p);
+  var W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d");
+  var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#ff7a3d");g.addColorStop(.55,"#e8451e");g.addColorStop(1,"#5b1f4d");
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle="rgba(255,255,255,.08)";for(var i=0;i<14;i++){x.beginPath();x.arc(((i*197)%W),((i*331)%H),60+((i*43)%120),0,7);x.fill()}
+  x.fillStyle="#fff";x.textAlign="left";
+  x.font="700 34px 'DM Sans',sans-serif";x.fillText("01 / ADANALI CLUB ♡",80,120);
+  x.font="800 64px 'Bricolage Grotesque',sans-serif";x.fillText("ne kadar adanalısın?",80,230);
+  x.font="800 400px 'Bricolage Grotesque',sans-serif";x.fillText(String(p),70,720);
+  var w=x.measureText(String(p)).width;x.font="800 140px 'Bricolage Grotesque',sans-serif";x.fillText("%",80+w,720);
+  x.font="800 92px 'Bricolage Grotesque',sans-serif";x.fillText(t[1],80,880);
+  x.font="500 38px 'DM Sans',sans-serif";
+  var words=t[2].split(" "),line="",y=960;
+  words.forEach(function(wd){var tt=line?line+" "+wd:wd;if(x.measureText(tt).width>900){x.fillText(line,80,y);y+=52;line=wd}else line=tt});
+  x.fillText(line,80,y);
+  x.font="800 56px 'Bricolage Grotesque',sans-serif";x.fillText(score()+" / "+total+" doğru",80,1230);
+  x.font="500 28px 'DM Sans',sans-serif";x.fillStyle="rgba(255,255,255,.8)";x.fillText("Eğlence amaçlı bağımsız bir proje.",80,1290);
+  return c;
+}
+function cardBlob(cb){drawCard().toBlob(cb,"image/png")}
+function firstOpen(){for(var i=0;i<total;i++)if(!answered(i))return i;return total}
+
+function bind(){
+  var q=function(id){return document.getElementById(id)};
+  if(st.screen==="gate"){
+    var inp=q("g"),m=q("gm");
+    var tryGo=function(){
+      var v=inp.value.replace(/\D/g,"");
+      if(v==="01"||v==="1"){try{sessionStorage.setItem(GATE,"1");localStorage.setItem(GATE,"1")}catch(e){}st.screen="intro";render()}
+      else{m.textContent=v?"Hmm, bu Adana'nın plakası değil. Bir daha dene.":"Bir sayı yaz.";inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");buzz(30)}
+    };
+    q("go").onclick=tryGo;inp.onkeydown=function(e){if(e.key==="Enter")tryGo()};
+    try{inp.focus()}catch(e){}
+  }
+  if(st.screen==="intro"){
+    q("start").onclick=function(){var f=firstOpen();if(f>=total){st.screen="result";render();animateResult()}else{st.step=f;setOrder();st.screen="quiz";render()}};
+    if(q("reset"))q("reset").onclick=function(){st.ans={};save();st.step=0;setOrder();st.screen="quiz";render()};
+  }
+  if(st.screen==="quiz"){
+    document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
+      if(answered(st.step))return;
+      var oi=+b.getAttribute("data-o");st.ans[st.step]=oi;save();buzz(oi===0?[10,40,10]:25);render();
+      if(oi===0&&document.querySelector(".fb"))try{document.querySelector(".fb").scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}
+    }});
+    q("back").onclick=function(){if(st.step>0){st.step--;setOrder();render()}else{st.screen="intro";render()}};
+    q("next").onclick=function(){
+      if(!answered(st.step))return;
+      if(st.step<total-1){st.step++;setOrder();render()}else{st.screen="result";render();animateResult()}
+    };
+  }
+  if(st.screen==="result"){
+    q("again").onclick=function(){st.ans={};save();st.screen="intro";render()};
+    q("img").onclick=function(){cardBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="adana-seviyem.png";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},3000);toast("Kart indirildi")})};
+    q("share").onclick=function(){
+      var txt=shareText(),url=location.href;
+      cardBlob(function(b){
+        try{
+          var f=new File([b],"adana-seviyem.png",{type:"image/png"});
+          if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:txt+" "+url}).catch(function(){});return}
+        }catch(e){}
+        if(navigator.share){navigator.share({text:txt,url:url}).catch(function(){});return}
+        try{navigator.clipboard.writeText(txt+" "+url).then(function(){toast("Metin kopyalandı")},function(){toast(txt)})}catch(e){toast(txt)}
+      });
+    };
+  }
+}
+load();setOrder();render();
+})();
+</script>
+</body>
+</html>
